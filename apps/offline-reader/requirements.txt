@@ -1,0 +1,1 @@
+fjell-sync @ https://github.com/fjellgrunn/python-sync/releases/download/v0.2.0/fjell_sync-0.2.0-py3-none-any.whl#sha256=83cdfaba0c42feb113850bae8529b0a3ff2d11ad5cb03d18687ccdc5cf20036e
