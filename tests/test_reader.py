@@ -1,9 +1,12 @@
+import io
 import json
+import runpy
 import sys
 import tempfile
 import unittest
-from contextlib import closing
+from contextlib import closing, redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
 from fjell_sync import SyncError
 from fjell_sync.peer import VIEW, Replica
@@ -24,6 +27,23 @@ class Reader(unittest.TestCase):
         self.assertEqual(result["revoked"], {"error": "DENIED"})
         expected = Path("tests/expected/offline.json")
         self.assertEqual(result, json.loads(expected.read_text()))
+
+    def test_cli_matches_reviewed_transcript(self):
+        output = io.StringIO()
+        with redirect_stdout(output):
+            runpy.run_path("apps/offline-reader/reader.py", run_name="__main__")
+        self.assertEqual(
+            json.loads(output.getvalue()),
+            json.loads(Path("tests/expected/offline.json").read_text()),
+        )
+
+    def test_unexpected_reader_errors_propagate(self):
+        with (
+            tempfile.TemporaryDirectory() as folder,
+            patch.object(Replica, "read", side_effect=SyncError("INVALID")),
+            self.assertRaisesRegex(SyncError, "INVALID"),
+        ):
+            tour(Path(folder) / "new.sqlite")
 
     def test_no_cross_audience_or_malformed_delivery(self):
         with closing(Replica(SCOPE, list(FIRST), lambda: True, ids=True)) as peer:

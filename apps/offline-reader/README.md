@@ -41,6 +41,7 @@ You'll need Git and Python 3.11–3.14 with venv and pip, on macOS or Linux. Fro
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
+python -m pip install --upgrade pip
 python -m pip install -r apps/offline-reader/requirements.txt
 python apps/offline-reader/reader.py
 ```

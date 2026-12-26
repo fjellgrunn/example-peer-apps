@@ -31,7 +31,7 @@ export function read(inbox: Inbox, detail = true) {
 You'll need Git and Node.js 24.2 or later with npm. From the repository root, run the following commands. The first installation needs an internet connection.
 
 ```sh
-npm ci
+npm ci --ignore-scripts
 npm run board
 ```
 

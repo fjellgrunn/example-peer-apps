@@ -27,7 +27,7 @@ The host supplies a new report. The client asks each question again with its own
 You'll need Git and Node.js 24.2 or later with npm. From the repository root, run the following commands. The first installation needs an internet connection.
 
 ```sh
-npm ci
+npm ci --ignore-scripts
 npm run watch
 ```
 

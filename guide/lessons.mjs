@@ -40,7 +40,7 @@ export const lessons = [
       ],
     ],
     need: node,
-    run: "npm ci\nnpm run board",
+    run: "npm ci --ignore-scripts\nnpm run board",
     extra: "npm run board -- detail rerun replay zero",
     vary: "Deliver just these four reports. The replay still leaves Linux detail missing. Only the last report restores the list.",
     check:
@@ -78,7 +78,7 @@ export const lessons = [
       ],
     ],
     need: "Git and Python 3.11–3.14 with venv and pip, on macOS or Linux",
-    run: "python3 -m venv .venv\n. .venv/bin/activate\npython -m pip install -r apps/offline-reader/requirements.txt\npython apps/offline-reader/reader.py",
+    run: "python3 -m venv .venv\n. .venv/bin/activate\npython -m pip install --upgrade pip\npython -m pip install -r apps/offline-reader/requirements.txt\npython apps/offline-reader/reader.py",
     extra: "python -m unittest discover -s tests",
     vary: "Check the entire saved session and try a different audience. The host denies that read. An invalid batch leaves the previous observation intact.",
     check:
@@ -156,7 +156,7 @@ export const lessons = [
       ],
     ],
     need: node,
-    run: "npm ci\nnpm run watch",
+    run: "npm ci --ignore-scripts\nnpm run watch",
     extra: "node --test --test-name-pattern=MCP tests/apps.test.mjs",
     vary: "Check the client output against the reviewed transcript. The test fails if a receipt or cursor reaches the displayed result.",
     check:
