@@ -1,0 +1,34 @@
+{
+  "name": "fjell-example-peer-apps",
+  "version": "0.1.0",
+  "description": "Five runnable QuickStarts for Fjell Sync, Application MCP and the Harbor FC roster.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "private": true,
+  "engines": {
+    "node": ">=24.2"
+  },
+  "scripts": {
+    "board": "node apps/build-board/run.ts",
+    "watch": "node apps/watch-desk/run.mjs",
+    "lineup": "node apps/team-sheet/run.ts",
+    "check": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "browser": "node tests/browser.mjs",
+    "lint": "prettier --check \"apps/**/*.ts\" \"apps/**/*.mjs\" \"guide/*.{ts,mjs,css}\" \"scripts/*.mjs\" \"tests/*.mjs\" package.json tsconfig.json"
+  },
+  "dependencies": {
+    "@fjell/application-mcp": "https://codeload.github.com/fjellgrunn/application-mcp/tar.gz/e9233029a842c00a5d7c310b12ddcd4efc9da0e5",
+    "@fjell/sync": "https://codeload.github.com/fjellgrunn/sync/tar.gz/2f22fc32a3efea0cecf28b435beabc3c35fe979c",
+    "@modelcontextprotocol/sdk": "1.32.3"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.0",
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
+    "playwright": "1.66.1",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3"
+  }
+}

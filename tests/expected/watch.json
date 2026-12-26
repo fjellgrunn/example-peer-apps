@@ -1,0 +1,86 @@
+{
+  "start": {
+    "observed": 3,
+    "confirmed": null,
+    "gaps": {
+      "linux": "outdated",
+      "mac": "outdated",
+      "win": "missing"
+    }
+  },
+  "count": {
+    "confirmed": 2,
+    "total": 9
+  },
+  "detail": {
+    "ids": {
+      "linux": [
+        1
+      ],
+      "mac": [
+        2
+      ],
+      "win": []
+    }
+  },
+  "watch": {
+    "labels": [
+      [
+        "linux",
+        "readiness-timeout"
+      ],
+      [
+        "mac",
+        "unexpected-order"
+      ]
+    ]
+  },
+  "rerun": {
+    "countEvents": 0,
+    "identityEvents": [
+      {
+        "kind": "withdrawn",
+        "ids": [
+          [
+            "mac",
+            2
+          ]
+        ],
+        "labels": [
+          [
+            "mac",
+            "unexpected-order"
+          ]
+        ]
+      }
+    ]
+  },
+  "detail3": {
+    "countEvents": 0,
+    "identityEvents": [
+      {
+        "kind": "changed",
+        "ids": [
+          [
+            "linux",
+            0
+          ],
+          [
+            "mac",
+            2
+          ]
+        ],
+        "labels": [
+          [
+            "mac",
+            "unexpected-order"
+          ]
+        ]
+      }
+    ]
+  },
+  "replay": {
+    "countEvents": 0,
+    "identityEvents": []
+  }
+}

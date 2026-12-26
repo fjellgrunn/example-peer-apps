@@ -1,0 +1,25 @@
+Fjell Peer QuickStarts 0.1.0
+https://github.com/fjellgrunn/example-peer-apps
+
+Published under the Apache License, Version 2.0. See LICENSE.txt.
+The gallery contains compiled portions of these Apache-2.0 projects.
+
+@fjell/sync 0.2.0 and @fjell/schema 0.1.0
+https://github.com/fjellgrunn/sync/tree/2f22fc32a3efea0cecf28b435beabc3c35fe979c
+https://github.com/fjellgrunn/schema/tree/b73c7a57dffb9bb2b226257810a33ebb00d64fea
+
+fjell-sync 0.2.0 and fjell-schema 0.1.0
+https://github.com/fjellgrunn/rust-sync/tree/e396abf186c2644e628a183c79c27419ca9fb3ed
+https://github.com/fjellgrunn/rust-schema/tree/83c2099ba65be7fe972e04da649d022b0119ef9b
+
+The Rust reader includes Rust standard library code, itoa, serde_core
+and serde_json under Apache-2.0. See apps/history/Cargo.lock for versions.
+The licenses/ directory includes the MIT notices for memchr and zmij.
+
+The DM Sans and Fraunces fonts are distributed with their SIL Open Font
+License files in fonts/. The Fjell mark is from the Fjell field guide.
+The Harbor FC teaching fixture is based on the Apache-2.0 roster example.
+https://github.com/fjellgrunn/example-rust-react/tree/f8089b5d54e866156c95bb104aa580d381eb51fb
+
+This offline edition uses synthetic data. Its Python and Application MCP
+screens replay results from the scripts in the source distribution.
