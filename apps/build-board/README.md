@@ -2,9 +2,9 @@
 
 [All five QuickStarts](../../README.md) · [Open the app](https://getfjell.com/quickstarts/build-board.html) · [Read the code](board.ts) · [sync 0.2.0](https://github.com/fjellgrunn/sync/releases/tag/v0.2.0)
 
-## Which tests failed?
+## Combine reports by revision
 
-Three runners report nine tests. Bring the reports up to date, then see what happens when a rerun moves a failure from test 1 to test 0.
+Set a minimum revision for each of three sources. Confirm a count, retrieve the IDs and discard a stale report after an update.
 
 1. **Collect the counts** — Linux and Mac need revision 2. Windows needs revision 1. Start with two old reports and no Windows report, then collect all three summaries. The board confirms 2 of 9.
 2. **Request the IDs** — The full lists identify Linux 1 and Mac 2. Windows supplies an empty list. A Linux rerun keeps the total at two but withdraws the old list. Replaying revision 2 cannot restore it.
@@ -24,7 +24,7 @@ export function read(inbox: Inbox, detail = true) {
 }
 ```
 
-[View in board.ts](https://github.com/fjellgrunn/example-peer-apps/blob/v0.1.0/apps/build-board/board.ts#L38-L44)
+[View in board.ts](https://github.com/fjellgrunn/example-peer-apps/blob/docs-2026-12-27/apps/build-board/board.ts#L38-L44)
 
 ## Run locally
 

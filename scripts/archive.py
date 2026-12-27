@@ -5,7 +5,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 folder = Path(".build/quickstarts")
-target = folder.with_name("fjell-peer-quickstarts-0.1.0.zip")
+target = folder.with_name("fjell-peer-quickstarts-docs-2026-12-27.zip")
 if len(list(folder.glob("*.html"))) != 6:
     raise SystemExit("Run npm run build first")
 with ZipFile(target, "w", ZIP_DEFLATED) as archive:

@@ -2,9 +2,9 @@
 
 [All five QuickStarts](../../README.md) · [Open the app](https://getfjell.com/quickstarts/watch-desk.html) · [Read the code](run.mjs) · [application-mcp 0.1.0](https://github.com/fjellgrunn/application-mcp/releases/tag/v0.1.0)
 
-## Which watch should fire?
+## Compare two MCP subscriptions
 
-Follow two questions about Build 84. One tracks the failure count. The other tracks identities and the suggestions that depend on them.
+Subscribe to a count and a set of IDs. Replace a failed test without changing the count. Check which subscription receives an update.
 
 1. **Ask, then refine** — The client discovers the tools. An initial ask sees three failures with gaps. Refine the count to 2 of 9, then request the IDs for Linux 1 and Mac 2.
 2. **Open both watches** — The client requests a small excerpt for each test and proposes a label using its receipt. The labels are hypotheses. Poll once per question to obtain separate cursors.
@@ -20,7 +20,7 @@ The host supplies a new report. The client asks each question again with its own
       identity = await ask("poll", { ...detail, cursor: identity.cursor });
 ```
 
-[View in run.mjs](https://github.com/fjellgrunn/example-peer-apps/blob/v0.1.0/apps/watch-desk/run.mjs#L87-L89)
+[View in run.mjs](https://github.com/fjellgrunn/example-peer-apps/blob/docs-2026-12-27/apps/watch-desk/run.mjs#L87-L89)
 
 ## Run locally
 
