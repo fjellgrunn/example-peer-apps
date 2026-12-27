@@ -23,13 +23,26 @@ const errors = [];
 const file = base.startsWith("file:");
 const viewport = { width: 1240, height: 810 };
 const pages = ["index", ...lessons.map((l) => l.slug)];
-const opts = { viewport, offline: file, reducedMotion: "reduce" };
+const opts = {
+  viewport,
+  offline: file && engine === "chromium",
+  reducedMotion: "reduce",
+};
 const url = (slug) => new URL(slug + ".html", base).href;
 let layouts = 0,
   actions = 0,
   scans = 0;
 async function open(options = {}) {
   const page = await browser.newPage({ ...opts, ...options });
+  // WebKit and Firefox can disable file: itself in emulated offline mode.
+  // Block all network loads and keep asserting that no request is attempted.
+  if (file) {
+    await page.context().route(/^https?:/i, (route) => route.abort());
+    await page.context().routeWebSocket(/.*/, (socket) => {
+      errors.push("Unexpected WebSocket");
+      return socket.close();
+    });
+  }
   page.setDefaultTimeout(6000);
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("request", (req) => {
@@ -106,6 +119,7 @@ try {
   for (const slug of pages) {
     await page.goto(url(slug));
     assert.equal(await page.locator("main h1").count(), 1);
+    assert.doesNotMatch(await page.locator("main h1").innerText(), /\?$/);
     for (const width of [320, 360, 390, 540, 768, 1024, 1440])
       await layout(page, width);
     await audit(page);
@@ -302,7 +316,7 @@ try {
       assert.equal(await plain.locator(".walk li").count(), 3);
       assert.match(
         await plain.locator("#run code").first().textContent(),
-        /git clone --depth 1 --branch v0.1.0/,
+        /git clone --depth 1 --branch docs-2026-12-27 /,
       );
       assert.equal(await plain.locator(".copy:visible").count(), 0);
     }

@@ -1,6 +1,6 @@
 // The field guide and the repository walkthroughs share the same reader copy.
 export const repo = "https://github.com/fjellgrunn/example-peer-apps";
-export const version = "v0.1.0";
+export const version = "docs-2026-12-27";
 export const clone =
   "git clone --depth 1 --branch " +
   version +
@@ -8,7 +8,10 @@ export const clone =
   repo +
   ".git\ncd example-peer-apps";
 export const offline =
-  repo + "/releases/download/" + version + "/fjell-peer-quickstarts-0.1.0.zip";
+  repo +
+  "/releases/download/" +
+  version +
+  "/fjell-peer-quickstarts-docs-2026-12-27.zip";
 const node = "Git and Node.js 24.2 or later with npm";
 export const lessons = [
   {
@@ -16,15 +19,15 @@ export const lessons = [
     name: "Build 84 board",
     language: "TypeScript",
     minutes: 3,
-    title: "Which tests failed?",
-    lead: "Three runners report nine tests. Bring the reports up to date, then see what happens when a rerun moves a failure from test 1 to test 0.",
+    title: "Combine reports by revision",
+    lead: "Set a minimum revision for each of three sources. Confirm a count, retrieve the IDs and discard a stale report after an update.",
     summary:
-      "Turn three observed failures into two confirmed failures and find the test that moved.",
+      "Combine disjoint reports and reject stale IDs after a revision change.",
     engine: "Live TypeScript reducer",
     release: "sync",
     pin: "0.2.0",
     source: "board.ts",
-    prompt: "Which IDs can you safely show?",
+    prompt: "Check the reported IDs",
     steps: [
       [
         "Collect the counts",
@@ -54,19 +57,19 @@ export const lessons = [
     name: "Offline reader",
     language: "Python + SQLite",
     minutes: 4,
-    title: "What survives a restart?",
-    lead: "A laptop gets a write receipt just before it disconnects. Reopen its SQLite file and try to read the previous revision.",
+    title: "Persist a minimum revision",
+    lead: "Store a write receipt in SQLite. Reopen the database and verify that a read below the saved revision fails.",
     summary:
-      "Reopen a laptop’s saved view and see why a write receipt blocks an older answer.",
+      "Reopen a SQLite file and reject a result older than the last acknowledged write.",
     engine: "Python session replay",
     release: "python-sync",
     pin: "0.2.0",
     source: "reader.py",
-    prompt: "How far back may the laptop read?",
+    prompt: "Check the saved revision",
     steps: [
       [
         "Save a read and a receipt",
-        "The laptop knows Linux 1 and Mac 2. The owner acknowledges Linux revision 3. Calling record_write stores a minimum revision in the same private SQLite file.",
+        "The replica holds Linux 1 and Mac 2. The owner acknowledges Linux revision 3. Calling record_write stores a minimum revision in the same private SQLite file.",
       ],
       [
         "Reopen the file",
@@ -93,33 +96,33 @@ export const lessons = [
     name: "Revision inspector",
     language: "Rust",
     minutes: 4,
-    title: "Can you still read revision 2?",
-    lead: "Ask for an exact Linux revision while reports arrive. Read one ID per page and see why two pages can describe just two failures.",
+    title: "Page through an exact result",
+    lead: "Read IDs one page at a time. Each page repeats the same total. Change the source revision and check when the reader can still answer.",
     summary:
       "Page through exact results, recover a missing ID and inspect conflicting reports.",
     engine: "Rust in WebAssembly",
     release: "rust-sync",
     pin: "0.2.0",
     source: "src/lib.rs",
-    prompt: "Which revision did you ask for?",
+    prompt: "Compare revisions and pages",
     steps: [
       [
         "Compare the pages",
         "Request revision 2 with one ID per page. The pages give Linux 1 and Mac 2. Both report 2 of 9. Append only the IDs when following a cursor.",
       ],
       [
-        "Hold the question still",
+        "Keep the requested revision fixed",
         "Advance the owner to revision 3. Request revision 2 again. The latest-only reader reports unavailable-history. Switch the request to 3 to see a confirmed count with missing Linux detail.",
       ],
       [
         "Read through a dispute",
-        "Add Linux 0 and a conflicting report at revision 3. Neither list wins. Advance the owner and the request to 4. Try two IDs per page to see both failures together.",
+        "Add Linux 0 and a conflicting report at revision 3. The reader marks the revision as disputed. Advance the owner and the request to 4. Try two IDs per page to see both failures together.",
       ],
     ],
     need: "Git and stable Rust 1.89 or later with Cargo",
     run: "cd apps/history\ncargo run --locked",
     extra: "cargo run --locked -- 1 2 1\ncargo run --locked -- 1 3 1",
-    vary: "The three arguments select the event (0–4), requested Linux revision (2–4) and IDs per page (1 or 2). These two reads use the same owner report and change only the question.",
+    vary: "The three arguments select the event (0–4), requested Linux revision (2–4) and IDs per page (1 or 2). These two reads use the same owner report and vary only the requested revision.",
     check:
       "Step 1 appears twice. Requesting r2 gives unavailable-history. Requesting r3 gives insufficient-detail, retains Mac 2 and confirms 2 of 9.",
     boundary:
@@ -132,15 +135,15 @@ export const lessons = [
     name: "Watch desk",
     language: "Application MCP",
     minutes: 5,
-    title: "Which watch should fire?",
-    lead: "Follow two questions about Build 84. One tracks the failure count. The other tracks identities and the suggestions that depend on them.",
+    title: "Compare two MCP subscriptions",
+    lead: "Subscribe to a count and a set of IDs. Replace a failed test without changing the count. Check which subscription receives an update.",
     summary:
       "Compare two subscriptions and withdraw a suggestion when its supporting test changes.",
     engine: "MCP client replay",
     release: "application-mcp",
     pin: "0.1.0",
     source: "run.mjs",
-    prompt: "Would a count alert catch the rerun?",
+    prompt: "Inspect the change events",
     steps: [
       [
         "Ask, then refine",
@@ -171,15 +174,15 @@ export const lessons = [
     name: "Harbor team sheet",
     language: "Rust + React",
     minutes: 3,
-    title: "Who can play for Harbor?",
-    lead: "Mina and Theo are eligible when you save the lineup. A correction comes in before kickoff. Check the players again before submitting.",
+    title: "Validate an offline selection",
+    lead: "Compare two revisions of a team sheet. Both contain two players, but one ID has changed. Test the saved IDs against the current revision.",
     summary:
-      "Compare two lineups with the same headcount and catch a stale submission.",
+      "Check an offline selection against current IDs and the server revision.",
     engine: "Local lineup simulator",
     release: "example-rust-react",
     pin: "0.1.0",
     source: "lineup.ts",
-    prompt: "Would you submit the saved players?",
+    prompt: "Compare the proposed writes",
     steps: [
       [
         "Save two players",

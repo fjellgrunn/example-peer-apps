@@ -2,9 +2,9 @@
 
 [All five QuickStarts](../../README.md) · [Open the app](https://getfjell.com/quickstarts/team-sheet.html) · [Read the code](lineup.ts) · [example-rust-react 0.1.0](https://github.com/fjellgrunn/example-rust-react/releases/tag/v0.1.0)
 
-## Who can play for Harbor?
+## Validate an offline selection
 
-Mina and Theo are eligible when you save the lineup. A correction comes in before kickoff. Check the players again before submitting.
+Compare two revisions of a team sheet. Both contain two players, but one ID has changed. Test the saved IDs against the current revision.
 
 1. **Save two players** — The coach reviews Mina Dahl and Theo Voss at revision 1. Mina’s registration is the number 0. Her independent player ID is the string “0”.
 2. **Try the old lineup** — The league replaces Mina with Liv Soto. Theo stays. The saved lineup now conflicts. Changing just the revision still leaves the wrong player IDs.
@@ -24,7 +24,7 @@ export function compare(current: Sheet, reviewed: ReturnType<typeof proposal>) {
 }
 ```
 
-[View in lineup.ts](https://github.com/fjellgrunn/example-peer-apps/blob/v0.1.0/apps/team-sheet/lineup.ts#L22-L28)
+[View in lineup.ts](https://github.com/fjellgrunn/example-peer-apps/blob/docs-2026-12-27/apps/team-sheet/lineup.ts#L22-L28)
 
 ## Run locally
 

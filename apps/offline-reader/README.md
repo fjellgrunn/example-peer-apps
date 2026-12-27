@@ -2,11 +2,11 @@
 
 [All five QuickStarts](../../README.md) · [Open the app](https://getfjell.com/quickstarts/offline-reader.html) · [Read the code](reader.py) · [python-sync 0.2.0](https://github.com/fjellgrunn/python-sync/releases/tag/v0.2.0)
 
-## What survives a restart?
+## Persist a minimum revision
 
-A laptop gets a write receipt just before it disconnects. Reopen its SQLite file and try to read the previous revision.
+Store a write receipt in SQLite. Reopen the database and verify that a read below the saved revision fails.
 
-1. **Save a read and a receipt** — The laptop knows Linux 1 and Mac 2. The owner acknowledges Linux revision 3. Calling record_write stores a minimum revision in the same private SQLite file.
+1. **Save a read and a receipt** — The replica holds Linux 1 and Mac 2. The owner acknowledges Linux revision 3. Calling record_write stores a minimum revision in the same private SQLite file.
 2. **Reopen the file** — A new replica requests Linux revision 2 and receives BELOW_FLOOR. Request revision 3 instead. The saved report is outdated, so only Mac 2 is supported.
 3. **Reconnect in two stages** — A summary confirms 2 of 9. Detail adds Linux 0. After the host revokes this grant, a new read returns DENIED with no saved names or IDs.
 
@@ -32,7 +32,7 @@ The owner’s receipt sets the minimum. The second context opens a new replica o
         peer.accept("linux", [OLD])
 ```
 
-[View in reader.py](https://github.com/fjellgrunn/example-peer-apps/blob/v0.1.0/apps/offline-reader/reader.py#L44-L58)
+[View in reader.py](https://github.com/fjellgrunn/example-peer-apps/blob/docs-2026-12-27/apps/offline-reader/reader.py#L44-L58)
 
 ## Run locally
 

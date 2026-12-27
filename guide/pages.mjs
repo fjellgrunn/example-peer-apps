@@ -51,7 +51,7 @@ ${scripts.map((script) => `<script defer src="${script}"></script>`).join("\n")}
 </header>
 <main class="wrap" id="main">${body}</main>
 <footer class="wrap">
-  <nav aria-label="Field guides"><a href="index.html">All QuickStarts</a>${link("https://getfjell.com/getting-started.html", "Fjell field guide")}${link("https://getfjell.com/agents.html#application-mcp", "Agent playbook")}</nav>
+  <nav aria-label="Documentation"><a href="index.html">All QuickStarts</a>${link("https://getfjell.com/getting-started.html", "Fjell documentation")}${link("https://getfjell.com/agents.html#application-mcp", "Agent playbook")}</nav>
   <span><a href="NOTICE.txt">Credits</a> · <a href="LICENSE.txt">Apache 2.0</a> · ${version}</span>
 </footer>
 </body>
@@ -71,9 +71,9 @@ export function landing(files) {
     .join("\n");
   const body = `<section class="intro">
   <div><p class="ey">Peer sync &amp; application MCP</p>
-  <h1>What changed <em>between reads?</em></h1>
-  <p class="lead">Try five small apps with synthetic data. Run a build again, reconnect a laptop or check a lineup before kickoff.</p>
-  <div class="links"><a class="primary" href="build-board.html">Start with Build 84 <span aria-hidden="true">→</span></a><a href="#guides">Choose a guide ↓</a></div></div>
+  <h1>Sync and <em>revision checks</em></h1>
+  <p class="lead">Read records from independent sources, persist a revision in SQLite and subscribe to changes over MCP. Each guide includes a browser example and local commands.</p>
+  <div class="links"><a class="primary" href="build-board.html">Combine reports <span aria-hidden="true">→</span></a><a href="#guides">Choose a guide ↓</a></div></div>
   <img src="ridge.svg" width="640" height="350" alt="">
 </section>
 <section id="guides">
@@ -88,7 +88,7 @@ export function landing(files) {
     slug: "index",
     title: "Peer sync and Application MCP",
     description:
-      "Five hands-on guides with local TypeScript, Python, Rust, MCP and Harbor FC roster examples. Try the apps in your browser or download the offline edition.",
+      "Five examples of revision checks, SQLite storage, pagination, subscriptions and offline edits in TypeScript, Python and Rust.",
     body,
     ...files,
   });
